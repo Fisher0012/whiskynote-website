@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 页面标题：包含核心关键词 -->
+  <title>Dram Note — Whisky Tasting Journal for iOS</title>
+  <meta name="description" content="Log every dram: distillery, region, type, vintage, ABV, cask, peat level, aroma, palate, and finish. A whisky tasting journal with tasting tags and CSV export. No ads, 100% offline. iOS app.">
+  <meta name="keywords" content="whisky journal, whisky tasting, dram note, whisky log, whisky diary, whisky review, single malt, bourbon, scotch whisky, whisky app, tasting notes">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dram Note — Whisky Tasting Journal">
+  <meta property="og:description" content="Log every dram: distillery, region, type, vintage, ABV, cask, peat level, aroma, palate, and finish. No ads, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fisher0012.github.io/whiskynote-website/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dram Note — Whisky Tasting Journal">
+  <meta name="twitter:description" content="Log every dram: distillery, region, type, vintage, ABV, cask, peat level, aroma, palate, and finish. No ads, 100% offline.">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://fisher0012.github.io/whiskynote-website/">
+
+  <!-- schema.org JSON-LD 结构化数据 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Dram Note",
+    "operatingSystem": "iOS",
+    "applicationCategory": "FoodAndDrinkApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD"
+    },
+    "description": "Log every dram: distillery, region, type, vintage, ABV, cask, peat level, aroma, palate, and finish. A whisky tasting journal with tasting tags and CSV export. No ads, 100% offline.",
+    "url": "https://apps.apple.com/app/id6771368030"
+  }
+  </script>
+
+  <style>
+    /* 基础重置 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* 主色调：深琥珀色 / 威士忌色系 */
+    :root {
+      --amber:       #B8621A;   /* 主按钮、强调色 */
+      --amber-light: #F5E6D3;   /* 高亮背景 */
+      --amber-dark:  #7A3E0A;   /* 链接色 */
+      --bg:          #FAF7F4;   /* 页面底色，带暖调米色 */
+      --card:        #FFFFFF;
+      --text:        #1A1A1A;
+      --muted:       #666666;
+      --border:      #E8DDD4;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* 顶部标题区 */
+    .hero-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* App Store 按钮 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--amber);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 48px;
+      transition: background 0.15s;
+    }
+
+    .badge:hover { background: #9E5215; }
+
+    .badge .price {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.75;
+      border-left: 1px solid rgba(255,255,255,0.4);
+      padding-left: 10px;
+      margin-left: 2px;
+    }
+
+    /* 章节标题 */
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 44px 0 18px;
+    }
+
+    /* 功能卡片列表 */
+    .features {
+      list-style: none;
+    }
+
+    .features li {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .features li strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .features li span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 类型标签网格 */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* 高亮框 */
+    .highlight {
+      background: var(--amber-light);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin: 36px 0;
+      border: 1px solid #E8C9A0;
+    }
+
+    .highlight p {
+      font-size: 15px;
+      color: #3A2200;
+    }
+
+    /* 底部链接 */
+    .links {
+      margin-top: 44px;
+      display: flex;
+      gap: 24px;
+    }
+
+    .links a {
+      font-size: 14px;
+      color: var(--amber-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .links a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: #AAA;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 英雄区 -->
+    <p class="hero-label">Whisky Tasting Journal</p>
+    <h1>Dram Note</h1>
+    <p class="tagline">Every dram deserves a record. Capture the nose, palate, and finish before the memory fades.</p>
+
+    <a class="badge" href="https://apps.apple.com/app/id6771368030">
+      Download on the App Store
+      <span class="price">$4.99</span>
+    </a>
+
+    <!-- 功能列表 -->
+    <h2>Features</h2>
+    <ul class="features">
+
+      <li>
+        <strong>Detailed Tasting Entries</strong>
+        <span>Log whisky name, distillery, region, type, vintage, ABV, cask type, and peat level for each dram.</span>
+      </li>
+
+      <li>
+        <strong>Aroma, Palate &amp; Finish Tags</strong>
+        <span>Choose from 26 aroma tags, 12 palate tags, and 12 finish tags to describe your tasting experience with precision.</span>
+      </li>
+
+      <li>
+        <strong>Color &amp; Rating</strong>
+        <span>Record the whisky's color and give a personal score to build your own ranking over time.</span>
+      </li>
+
+      <li>
+        <strong>Free-form Notes</strong>
+        <span>Add your own tasting notes and impressions in free text — no constraints on how you describe it.</span>
+      </li>
+
+      <li>
+        <strong>Search &amp; Filter</strong>
+        <span>Find entries instantly by name, distillery, region, type, or any tasting tag.</span>
+      </li>
+
+      <li>
+        <strong>Statistics</strong>
+        <span>See breakdowns of the whisky types, regions, and distilleries in your collection at a glance.</span>
+      </li>
+
+      <li>
+        <strong>CSV Export</strong>
+        <span>Export your entire tasting library to CSV for backup, spreadsheet analysis, or sharing.</span>
+      </li>
+
+    </ul>
+
+    <!-- 威士忌类型 -->
+    <h2>8 Whisky Types Supported</h2>
+    <div class="tag-grid">
+      <span class="tag">Single Malt</span>
+      <span class="tag">Blended</span>
+      <span class="tag">Blended Malt</span>
+      <span class="tag">Bourbon</span>
+      <span class="tag">Rye</span>
+      <span class="tag">Irish</span>
+      <span class="tag">Japanese</span>
+      <span class="tag">Other</span>
+    </div>
+
+    <!-- 隐私强调 -->
+    <div class="highlight">
+      <p><strong>100% offline. No ads. No account. No data collection.</strong><br>
+      Your tasting notes are stored entirely on your device. Nothing leaves your iPhone.</p>
+    </div>
+
+    <!-- 页脚链接 -->
+    <div class="links">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+
+    <footer>Dram Note &copy; 2026 Donnie Shang</footer>
+
+  </div>
+</body>
+</html>
